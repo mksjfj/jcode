@@ -74,9 +74,9 @@ impl LoginPickerItem {
 
     fn status_label(&self) -> &'static str {
         match self.auth_state {
-            AuthState::Available => "configured",
-            AuthState::Expired => "needs attention",
-            AuthState::NotConfigured => "not set up",
+            AuthState::Available => "đã cấu hình",
+            AuthState::Expired => "cần chú ý",
+            AuthState::NotConfigured => "chưa thiết lập",
         }
     }
 
@@ -336,7 +336,7 @@ impl LoginPicker {
         let footer = Paragraph::new(Line::from(vec![
             Span::styled("Tip ", Style::default().fg(MUTED_DARK)),
             Span::styled(
-                "Move or click through providers on the left; the focused provider expands on the right with setup and account details.",
+                "Di chuyển hoặc bấm chọn nhà cung cấp bên trái; mục đang chọn sẽ mở rộng bên phải với thông tin cấu hình và tài khoản.",
                 Style::default().fg(MUTED),
             ),
         ]));
@@ -346,7 +346,7 @@ impl LoginPicker {
     fn render_header(&self, frame: &mut Frame, area: Rect) {
         let block = Block::default()
             .title(Span::styled(
-                " Login overview ",
+                " Tổng quan đăng nhập ",
                 Style::default().fg(Color::White).bold(),
             ))
             .borders(Borders::ALL)
@@ -357,10 +357,10 @@ impl LoginPicker {
 
         let lines = vec![
             Line::from(vec![
-                Span::styled("Filter ", Style::default().fg(MUTED_DARK)),
+                Span::styled("Lọc ", Style::default().fg(MUTED_DARK)),
                 Span::styled(
                     if self.filter.is_empty() {
-                        "type provider, status, or auth method".to_string()
+                        "gõ nhà cung cấp, trạng thái hoặc cách xác thực".to_string()
                     } else {
                         self.filter.clone()
                     },
@@ -371,27 +371,27 @@ impl LoginPicker {
                     },
                 ),
                 Span::styled(
-                    format!("  ·  {} results", self.filtered.len()),
+                    format!("  ·  {} kết quả", self.filtered.len()),
                     Style::default().fg(MUTED_DARK),
                 ),
             ]),
             Line::from(vec![
                 metric_span(
-                    "configured",
+                    "đã cấu hình",
                     self.summary.ready_count,
                     Color::Rgb(111, 214, 181),
                 ),
                 Span::raw("  "),
                 metric_span(
-                    "attention",
+                    "cần chú ý",
                     self.summary.attention_count,
                     Color::Rgb(255, 196, 112),
                 ),
                 Span::raw("  "),
-                metric_span("setup", self.summary.setup_count, Color::Rgb(160, 168, 188)),
+                metric_span("chưa đặt", self.summary.setup_count, Color::Rgb(160, 168, 188)),
                 Span::raw("  "),
                 metric_span(
-                    "recommended",
+                    "đề xuất",
                     self.summary.recommended_count,
                     Color::Rgb(196, 170, 255),
                 ),
@@ -403,10 +403,10 @@ impl LoginPicker {
 
     fn render_provider_list(&mut self, frame: &mut Frame, area: Rect) {
         let title = if self.filtered.is_empty() {
-            " Providers ".to_string()
+            " Nhà cung cấp ".to_string()
         } else {
             format!(
-                " Providers ({}/{}) ",
+                " Nhà cung cấp ({}/{}) ",
                 self.selected + 1,
                 self.filtered.len()
             )
@@ -430,11 +430,11 @@ impl LoginPicker {
         let mut lines = Vec::new();
         if self.filtered.is_empty() {
             lines.push(Line::from(Span::styled(
-                "No matching providers.",
+                "Không có nhà cung cấp phù hợp.",
                 Style::default().fg(Color::Gray).italic(),
             )));
             lines.push(Line::from(Span::styled(
-                "Try `openai`, `oauth`, `configured`, or `setup`.",
+                "Thử `openai`, `oauth`, `configured` hoặc `setup`.",
                 Style::default().fg(MUTED),
             )));
         } else {
@@ -473,7 +473,7 @@ impl LoginPicker {
         let title = self
             .selected_item()
             .map(|item| format!(" {} ", item.provider.display_name))
-            .unwrap_or_else(|| " Details ".to_string());
+            .unwrap_or_else(|| " Chi tiết ".to_string());
         let block = Block::default()
             .title(Span::styled(
                 title,
@@ -487,7 +487,7 @@ impl LoginPicker {
 
         let Some(item) = self.selected_item() else {
             frame.render_widget(
-                Paragraph::new("No provider selected").style(Style::default().fg(Color::DarkGray)),
+                Paragraph::new("Chưa chọn nhà cung cấp").style(Style::default().fg(Color::DarkGray)),
                 inner,
             );
             return;
@@ -510,14 +510,14 @@ impl LoginPicker {
                 ),
             ]),
             Line::from(vec![
-                Span::styled("Provider ", Style::default().fg(MUTED_DARK)),
+                Span::styled("Nhà cung cấp ", Style::default().fg(MUTED_DARK)),
                 Span::styled(
                     item.provider.display_name.to_string(),
                     provider_style(item.provider.id),
                 ),
                 if item.provider.recommended {
                     Span::styled(
-                        "  recommended",
+                        "  đề xuất",
                         Style::default().fg(Color::Rgb(196, 170, 255)),
                     )
                 } else {
@@ -525,14 +525,14 @@ impl LoginPicker {
                 },
             ]),
             Line::from(vec![
-                Span::styled("Login command ", Style::default().fg(MUTED_DARK)),
+                Span::styled("Lệnh đăng nhập ", Style::default().fg(MUTED_DARK)),
                 Span::styled(
                     format!("/login {}", item.provider.id),
                     Style::default().fg(Color::White),
                 ),
             ]),
             Line::from(vec![Span::styled(
-                "Authentication",
+                "Xác thực",
                 Style::default().fg(MUTED_DARK).bold(),
             )]),
             Line::from(vec![Span::styled(
@@ -543,7 +543,7 @@ impl LoginPicker {
             )]),
             Line::from(""),
             Line::from(vec![Span::styled(
-                "Detected setup",
+                "Cấu hình phát hiện",
                 Style::default().fg(MUTED_DARK).bold(),
             )]),
             Line::from(vec![Span::styled(
@@ -552,7 +552,7 @@ impl LoginPicker {
             )]),
             Line::from(""),
             Line::from(vec![Span::styled(
-                "What you need",
+                "Bạn cần gì",
                 Style::default().fg(MUTED_DARK).bold(),
             )]),
             Line::from(vec![Span::styled(
@@ -561,16 +561,16 @@ impl LoginPicker {
             )]),
             Line::from(""),
             Line::from(vec![
-                Span::styled("Aliases ", Style::default().fg(MUTED_DARK)),
+                Span::styled("Bí danh ", Style::default().fg(MUTED_DARK)),
                 Span::styled(aliases, Style::default().fg(MUTED)),
             ]),
             Line::from(vec![
-                Span::styled("Numbered accounts ", Style::default().fg(MUTED_DARK)),
+                Span::styled("Tài khoản đánh số ", Style::default().fg(MUTED_DARK)),
                 Span::styled(
                     if provider_supports_named_accounts(item.provider) {
-                        "supported"
+                        "được hỗ trợ"
                     } else {
-                        "not used for this provider"
+                        "không dùng cho provider này"
                     },
                     Style::default().fg(MUTED),
                 ),
@@ -585,7 +585,7 @@ impl LoginPicker {
 
         lines.push(Line::from(""));
         lines.push(Line::from(vec![Span::styled(
-            "Press Enter to begin login.",
+            "Nhấn Enter để bắt đầu đăng nhập.",
             Style::default().fg(Color::Rgb(170, 210, 255)),
         )]));
 
@@ -665,11 +665,11 @@ fn account_detail_lines(provider: LoginProviderDescriptor) -> Vec<Line<'static>>
         crate::provider_catalog::LoginProviderTarget::OpenAi => openai_account_lines(),
         _ => vec![
             Line::from(vec![Span::styled(
-                "Accounts",
+                "Tài khoản",
                 Style::default().fg(MUTED_DARK).bold(),
             )]),
             Line::from(vec![Span::styled(
-                "This provider is usually configured as a single credential or env-based login.",
+                "Provider này thường chỉ dùng một thông tin đăng nhập hoặc đăng nhập qua biến môi trường.",
                 Style::default().fg(MUTED),
             )]),
         ],
@@ -682,17 +682,17 @@ fn claude_account_lines() -> Vec<Line<'static>> {
     let now_ms = chrono::Utc::now().timestamp_millis();
 
     let mut lines = vec![Line::from(vec![Span::styled(
-        "Accounts",
+        "Tài khoản",
         Style::default().fg(MUTED_DARK).bold(),
     )])];
 
     if accounts.is_empty() {
         lines.push(Line::from(vec![Span::styled(
-            "No saved Claude accounts yet.",
+            "Chưa có tài khoản Claude nào.",
             Style::default().fg(MUTED),
         )]));
         lines.push(Line::from(vec![
-            Span::styled("Add more later with ", Style::default().fg(MUTED_DARK)),
+            Span::styled("Thêm sau bằng ", Style::default().fg(MUTED_DARK)),
             Span::styled("/account claude add", Style::default().fg(Color::White)),
         ]));
         return lines;
@@ -757,7 +757,7 @@ fn openai_account_lines() -> Vec<Line<'static>> {
     let now_ms = chrono::Utc::now().timestamp_millis();
 
     let mut lines = vec![Line::from(vec![Span::styled(
-        "Accounts",
+        "Tài khoản",
         Style::default().fg(MUTED_DARK).bold(),
     )])];
 
@@ -767,7 +767,7 @@ fn openai_account_lines() -> Vec<Line<'static>> {
             Style::default().fg(MUTED),
         )]));
         lines.push(Line::from(vec![
-            Span::styled("Add more later with ", Style::default().fg(MUTED_DARK)),
+            Span::styled("Thêm sau bằng ", Style::default().fg(MUTED_DARK)),
             Span::styled("/account openai add", Style::default().fg(Color::White)),
         ]));
         return lines;
@@ -1021,7 +1021,7 @@ mod tests {
                     provider.auth_kind.label(),
                     provider.menu_detail,
                     method_detail.as_str(),
-                    "Press Enter to begin login.",
+                    "Nhấn Enter để bắt đầu đăng nhập.",
                 ] {
                     assert!(
                         text.contains(expected),

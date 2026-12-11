@@ -152,9 +152,9 @@ fn route_detail_display_text(detail: &str, unavailable: bool) -> Option<String> 
     let trimmed = detail.trim();
     if unavailable {
         if trimmed.is_empty() {
-            Some("unavailable".to_string())
+            Some("không khả dụng".to_string())
         } else {
-            Some(format!("unavailable · {}", trimmed))
+            Some(format!("không khả dụng · {}", trimmed))
         }
     } else if trimmed.is_empty() {
         None
@@ -360,8 +360,8 @@ fn picker_render_width(picker: &crate::tui::InlineInteractiveState, max_width: u
 
     if picker.uses_compact_navigation() {
         let show_provider_badge = account_picker_shows_provider_badge(picker);
-        let mut max_title_len = display_width("ACCOUNT");
-        let mut max_state_len = display_width("STATE");
+        let mut max_title_len = display_width("TÀI KHOẢN");
+        let mut max_state_len = display_width("TRẠNG THÁI");
 
         for &fi in &picker.filtered {
             let entry = &picker.entries[fi];
@@ -474,9 +474,9 @@ pub(super) fn model_suggestion_lines(
     let dim = Style::default().fg(dim_color());
     if picker.filtered.is_empty() {
         let message = if picker.filter.is_empty() {
-            "No matching models".to_string()
+            "Không có model phù hợp".to_string()
         } else {
-            format!("No matching models for {}", picker.filter)
+            format!("Không có model phù hợp với {}", picker.filter)
         };
         return vec![Line::from(Span::styled(message, dim))];
     }
@@ -571,7 +571,7 @@ pub(super) fn model_suggestion_lines(
         }
         if row + 1 == start + visible && row + 1 < picker.filtered.len() {
             spans.push(Span::styled(
-                format!("  +{} more", picker.filtered.len() - row - 1),
+                format!("  +{} nữa", picker.filtered.len() - row - 1),
                 dim,
             ));
         }
@@ -582,14 +582,14 @@ pub(super) fn model_suggestion_lines(
     }
     if hint_rows > 0 {
         let filter = if !picker.preview && !picker.filter.is_empty() {
-            format!("Filter: {} · ", picker.filter)
+            format!("Lọc: {} · ", picker.filter)
         } else {
             String::new()
         };
         let navigation = if !picker.preview && picker.column > 0 {
-            "↑↓ route · ←→ column · Enter select · Esc cancel"
+            "↑↓ route · ←→ cột · Enter chọn · Esc hủy"
         } else {
-            "↑↓ choose · Enter select · Esc cancel"
+            "↑↓ chọn · Enter chọn · Esc hủy"
         };
         let shortcuts = hint
             .map(|hint| format!(" ·{}", hint.trim_start_matches(" keys:")))
@@ -634,8 +634,8 @@ pub(super) fn draw_inline_interactive(frame: &mut Frame, app: &dyn TuiState, are
     let mut max_via_len =
         display_width(picker.tertiary_label()) + display_width(count_str.as_str());
     let mut max_model_len = display_width(picker.primary_label());
-    let mut max_account_title_len = display_width("ACCOUNT");
-    let mut max_account_state_len = display_width("STATE");
+    let mut max_account_title_len = display_width("TÀI KHOẢN");
+    let mut max_account_state_len = display_width("TRẠNG THÁI");
     for &fi in picker.filtered.iter().take(WIDTH_SCAN_LIMIT) {
         let entry = &picker.entries[fi];
         let route = entry.active_option();

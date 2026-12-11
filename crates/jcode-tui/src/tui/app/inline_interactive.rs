@@ -1858,7 +1858,7 @@ impl App {
                 self.push_display_message(DisplayMessage::system(
                     crate::tui::app::model_context::no_models_available_message(self.is_remote),
                 ));
-                self.set_status_notice("No models available");
+                self.set_status_notice("Không có model nào khả dụng");
                 return Vec::new();
             }
             ModelPickerBuildOutcome::Built {

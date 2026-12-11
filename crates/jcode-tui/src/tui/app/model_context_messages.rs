@@ -28,11 +28,11 @@ pub(in crate::tui::app) fn append_model_name_diff(
     summary: &crate::provider::ModelCatalogRefreshSummary,
 ) {
     if !summary.models_added_names.is_empty() {
-        message.push_str("\nAdded models: ");
+        message.push_str("\nModel đã thêm: ");
         message.push_str(&format_model_name_list(&summary.models_added_names, 12));
     }
     if !summary.models_removed_names.is_empty() {
-        message.push_str("\nRemoved models: ");
+        message.push_str("\nModel đã bỏ: ");
         message.push_str(&format_model_name_list(&summary.models_removed_names, 12));
     }
 }
@@ -45,7 +45,7 @@ pub(in crate::tui::app) fn format_model_name_list(models: &[String], limit: usiz
         .collect::<Vec<_>>()
         .join(", ");
     if models.len() > limit {
-        format!("{} … and {} more", shown, models.len() - limit)
+        format!("{} … và {} nữa", shown, models.len() - limit)
     } else {
         shown
     }
@@ -53,17 +53,17 @@ pub(in crate::tui::app) fn format_model_name_list(models: &[String], limit: usiz
 
 pub(in crate::tui::app) fn no_models_available_message(is_remote: bool) -> String {
     let mut lines = vec![
-        "No models are available right now.".to_string(),
+        "Hiện không có model nào khả dụng.".to_string(),
         String::new(),
-        "Next steps:".to_string(),
-        "  - Run /login to connect or refresh a provider".to_string(),
-        "  - Run /account to inspect or switch credentials".to_string(),
-        "  - If you just logged in, wait a moment and try /model again".to_string(),
+        "Bước tiếp theo:".to_string(),
+        "  - Chạy /login để kết nối hoặc làm mới nhà cung cấp".to_string(),
+        "  - Chạy /account để xem hoặc đổi thông tin đăng nhập".to_string(),
+        "  - Nếu vừa đăng nhập, chờ chút rồi thử lại /model".to_string(),
     ];
 
     if is_remote {
         lines.push(
-            "  - If this is a remote session, reconnect if the server model list looks stale"
+            "  - Nếu đây là phiên từ xa, kết nối lại nếu danh sách model trên server có vẻ cũ"
                 .to_string(),
         );
     }
@@ -73,17 +73,17 @@ pub(in crate::tui::app) fn no_models_available_message(is_remote: bool) -> Strin
 
 pub(in crate::tui::app) fn model_switch_failure_message(error: &str, is_remote: bool) -> String {
     let mut lines = vec![
-        format!("Failed to switch model: {}", error),
+        format!("Đổi model thất bại: {}", error),
         String::new(),
-        "Next steps:".to_string(),
-        "  - Use /model to choose another available route".to_string(),
-        "  - Run /login to add or refresh credentials".to_string(),
-        "  - Run /account to inspect or switch accounts".to_string(),
+        "Bước tiếp theo:".to_string(),
+        "  - Dùng /model để chọn route khác đang có".to_string(),
+        "  - Chạy /login để thêm hoặc làm mới thông tin đăng nhập".to_string(),
+        "  - Chạy /account để xem hoặc đổi tài khoản".to_string(),
     ];
 
     if is_remote {
         lines.push(
-            "  - If this is a remote session and the list looks stale, reconnect and try again"
+            "  - Nếu là phiên từ xa và danh sách có vẻ cũ, kết nối lại rồi thử lại"
                 .to_string(),
         );
     }
@@ -125,10 +125,10 @@ pub(in crate::tui::app) fn unavailable_model_route_message(
         String::new(),
         reason,
         String::new(),
-        "Next steps:".to_string(),
+        "Bước tiếp theo:".to_string(),
         "  - Pick another available row in /model".to_string(),
-        "  - Run /login to add or refresh credentials".to_string(),
-        "  - Run /account to inspect or switch accounts".to_string(),
+        "  - Chạy /login để thêm hoặc làm mới thông tin đăng nhập".to_string(),
+        "  - Chạy /account để xem hoặc đổi tài khoản".to_string(),
     ];
 
     if is_remote {

@@ -175,7 +175,7 @@ fn model_suggestions_show_empty_filter_and_route_notices() {
         .filtered
         .clear();
     let text = render_model_suggestions(&state, 100, 20, 12).join("\n");
-    assert!(text.contains("No matching models"), "{text}");
+    assert!(text.contains("Không có model phù hợp"), "{text}");
 }
 
 #[test]
