@@ -27,6 +27,12 @@ fn local_endpoint_troubleshooting_hint(api_base: &str, model: &str) -> &'static 
 fn http_status_hint(status: u16, api_base: &str, model: &str) -> &'static str {
     let endpoint_hint = local_endpoint_troubleshooting_hint(api_base, model);
     let is_local = !endpoint_hint.starts_with("Hint: check network");
+    if status == 429
+        && api_base.contains("opencode.ai")
+        && jcode_base::provider_catalog::opencode_free_tier_active()
+    {
+        return "Hint: hạn mức model miễn phí của OpenCode đã hết cho IP này; OpenCode sẽ tự cấp lại sau vài giờ. Dùng API key OpenCode Go (https://opencode.ai/go) hoặc chọn provider khác bằng /model.";
+    }
     match status {
         401 | 403 => {
             "Hint: the provider rejected the API key. Check that the key is valid and allowed to use this model, or switch to another provider with /model."
