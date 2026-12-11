@@ -52,7 +52,7 @@ pub(super) async fn fetch_models_from_api(
             .await
             .with_context(|| {
                 format!(
-                    "Failed to send OpenAI-compatible model catalog request\n  endpoint: {}\n  auth: {}\nHint: check network connectivity, DNS/TLS, and that the base URL includes the API version (usually /v1).",
+                    "Failed to send OpenAI-compatible model catalog request\n  endpoint: {}\n  auth: {}\nGợi ý: kiểm tra kết nối mạng, DNS/TLS, và đảm bảo base URL có phiên bản API (thường là /v1).",
                     url,
                     auth.label()
                 )
@@ -62,7 +62,7 @@ pub(super) async fn fetch_models_from_api(
         let status = response.status();
         let body = jcode_base::util::http_error_body(response, "HTTP error").await;
         anyhow::bail!(
-            "OpenAI-compatible model catalog request failed\n  endpoint: {}\n  auth: {}\n  status: {}\n  response: {}\nHint: verify the base URL includes the API version (usually /v1), the key is valid for this endpoint, and the provider supports GET /models.",
+            "OpenAI-compatible model catalog request failed\n  endpoint: {}\n  auth: {}\n  status: {}\n  response: {}\nGợi ý: kiểm tra base URL có phiên bản API (thường là /v1), key hợp lệ cho endpoint này, và provider hỗ trợ GET /models.",
             url,
             auth.label(),
             status,

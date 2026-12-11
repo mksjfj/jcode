@@ -6,19 +6,19 @@ use std::pin::Pin;
 fn local_endpoint_troubleshooting_hint(api_base: &str, model: &str) -> &'static str {
     let lower = api_base.to_ascii_lowercase();
     if lower.contains("localhost:11434") || lower.contains("127.0.0.1:11434") {
-        return "Ollama hint: make sure `ollama serve` is running, the model is installed with `ollama pull <model>`, and run jcode with an installed model, for example `jcode --provider ollama --model llama3.2 run 'hello'`. If replies ignore earlier turns, Ollama is truncating the prompt to its serving context: restart it with a larger window, e.g. `OLLAMA_CONTEXT_LENGTH=65536 ollama serve`.";
+        return "Gợi ý Ollama: đảm bảo `ollama serve` đang chạy, model đã cài bằng `ollama pull <model>`, và chạy jcode với model đã cài, ví dụ `jcode --provider ollama --model llama3.2 run 'hello'`. Nếu câu trả lời bỏ qua các lượt trước, Ollama đang cắt prompt theo context phục vụ: khởi động lại với cửa sổ lớn hơn, ví dụ `OLLAMA_CONTEXT_LENGTH=65536 ollama serve`.";
     }
 
     if lower.contains("localhost:1234") || lower.contains("127.0.0.1:1234") {
-        return "LM Studio hint: start the Local Server in LM Studio, load a chat model, and run jcode with the exact model id shown by LM Studio's /v1/models endpoint.";
+        return "Gợi ý LM Studio: bật Local Server trong LM Studio, tải một model chat, và chạy jcode với đúng model id hiển thị ở endpoint /v1/models của LM Studio.";
     }
 
     if lower.contains("localhost") || lower.contains("127.0.0.1") || lower.contains("[::1]") {
-        return "Local endpoint hint: make sure the server is running, the base URL includes /v1, the selected model is loaded, and the server supports streaming POST /chat/completions.";
+        return "Gợi ý endpoint cục bộ: đảm bảo server đang chạy, base URL có /v1, model đã chọn đã được tải, và server hỗ trợ streaming POST /chat/completions.";
     }
 
     let _ = model;
-    "Hint: check network connectivity, DNS/TLS, that the base URL includes the API version (usually /v1), and that the model exists on the provider."
+    "Gợi ý: kiểm tra kết nối mạng, DNS/TLS, đảm bảo base URL có phiên bản API (thường là /v1) và model tồn tại trên provider."
 }
 
 /// Hint for a request the server answered with an error status. The network
@@ -26,7 +26,10 @@ fn local_endpoint_troubleshooting_hint(api_base: &str, model: &str) -> &'static 
 /// point at the key, the account balance, or the model instead.
 fn http_status_hint(status: u16, api_base: &str, model: &str) -> &'static str {
     let endpoint_hint = local_endpoint_troubleshooting_hint(api_base, model);
-    let is_local = !endpoint_hint.starts_with("Hint: check network");
+    let lower_base = api_base.to_ascii_lowercase();
+    let is_local = lower_base.contains("localhost")
+        || lower_base.contains("127.0.0.1")
+        || lower_base.contains("[::1]");
     if status == 429
         && api_base.contains("opencode.ai")
         && jcode_base::provider_catalog::opencode_free_tier_active()
@@ -35,20 +38,20 @@ fn http_status_hint(status: u16, api_base: &str, model: &str) -> &'static str {
     }
     match status {
         401 | 403 => {
-            "Hint: the provider rejected the API key. Check that the key is valid and allowed to use this model, or switch to another provider with /model."
+            "Gợi ý: provider từ chối API key. Kiểm tra key còn hợp lệ và được phép dùng model này, hoặc đổi provider khác bằng /model."
         }
         402 => {
-            "Hint: this is a billing limit, not a network problem. The key's balance or token allowance is used up: raise the limit or top up in the provider's dashboard, use another key, or switch to another provider with /model."
+            "Gợi ý: đây là giới hạn thanh toán, không phải lỗi mạng. Số dư hoặc hạn mức token của key đã hết: tăng hạn mức hoặc nạp thêm trong dashboard của provider, dùng key khác, hoặc đổi provider bằng /model."
         }
         // Local servers (Ollama, LM Studio) answer 404 for a model that is
         // not installed or loaded, which their own hint already explains.
         404 if !is_local => {
-            "Hint: the endpoint or model was not found. Check that the base URL includes the API version (usually /v1) and that the model exists on the provider."
+            "Gợi ý: không tìm thấy endpoint hoặc model. Kiểm tra base URL có phiên bản API (thường là /v1) và model tồn tại trên provider."
         }
         // The provider answered, so this is server-side overload or failure,
         // not connectivity (#1596). These are retried before surfacing.
         500..=599 if !is_local => {
-            "Hint: the provider is overloaded or having a temporary server problem, not a network problem. jcode already retried; try again shortly or switch to another provider with /model."
+            "Gợi ý: provider đang quá tải hoặc gặp sự cố máy chủ tạm thời, không phải lỗi mạng. jcode đã thử lại; thử lại sau ít phút hoặc đổi provider khác bằng /model."
         }
         _ => endpoint_hint,
     }
@@ -255,7 +258,7 @@ async fn stream_response(
     .await
     .with_context(|| {
         let hint = if azure_responses {
-            "Hint: check the Azure deployment and that the endpoint supports /openai/v1/responses."
+            "Gợi ý: kiểm tra deployment Azure và endpoint có hỗ trợ /openai/v1/responses."
         } else {
             local_endpoint_troubleshooting_hint(&api_base, &model)
         };
@@ -283,10 +286,10 @@ async fn stream_response(
             match status.as_u16() {
                 401 | 402 | 403 | 500..=599 => http_status_hint(status.as_u16(), &api_base, &model),
                 429 => {
-                    "Hint: Azure rate limited the request; jcode will retry before returning this error."
+                    "Gợi ý: Azure đang giới hạn tốc độ; jcode sẽ thử lại trước khi trả lỗi này."
                 }
                 _ => {
-                    "Hint: check the Azure deployment and that the endpoint supports /openai/v1/responses."
+                    "Gợi ý: kiểm tra deployment Azure và endpoint có hỗ trợ /openai/v1/responses."
                 }
             }
         } else {
@@ -582,7 +585,7 @@ mod tests {
     #[test]
     fn server_error_hint_points_at_provider_not_network() {
         let hint = http_status_hint(529, "https://compat.example.test/v1", "glm-5.3");
-        assert!(hint.contains("overloaded"), "{hint}");
+        assert!(hint.contains("quá tải"), "{hint}");
         assert!(!hint.contains("check network"), "{hint}");
     }
 
@@ -656,7 +659,7 @@ mod tests {
     #[test]
     fn status_hint_names_billing_for_402_not_network() {
         let hint = http_status_hint(402, "https://apiduck.servepics.com/v1", "glm-5.3");
-        assert!(hint.contains("billing limit"), "{hint}");
+        assert!(hint.contains("giới hạn thanh toán"), "{hint}");
         assert!(hint.contains("/model"), "{hint}");
         assert!(!hint.contains("network connectivity"), "{hint}");
 
