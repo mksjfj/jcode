@@ -1825,7 +1825,9 @@ impl OpenRouterProvider {
             .filter(|model| {
                 jcode_base::provider_catalog::openai_compatible_profile_model_supports_chat(
                     profile_id, model,
-                )
+                ) && !(profile_id == "opencode"
+                    && jcode_base::provider_catalog::opencode_free_tier_active()
+                    && !jcode_base::provider_catalog::opencode_model_is_free(model))
             })
             .collect()
     }

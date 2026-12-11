@@ -18,7 +18,8 @@ pub fn load_openai_compatible_profile_api_key(
             .ok()
             .map(|credentials| credentials.api_key);
     }
-    load_api_key_from_env_or_config(&profile.api_key_env, &profile.env_file)
+    let key = load_api_key_from_env_or_config(&profile.api_key_env, &profile.env_file);
+    key.or_else(|| (profile.id == "opencode").then(|| "public".to_string()))
 }
 
 /// Resolve the shared compatible-transport key from its configured env name and
@@ -28,6 +29,11 @@ pub fn load_openai_compatible_profile_api_key(
 pub fn load_runtime_api_key(key_name: &str, env_file: &str) -> Option<String> {
     if let Some(key) = load_api_key_from_env_or_config(key_name, env_file) {
         return Some(key);
+    }
+    // OpenCode's free tier uses the literal "public" key upstream; keep the
+    // shared compatible transport working without a saved credential.
+    if key_name == "OPENCODE_API_KEY" && env_file == "opencode.env" {
+        return Some("public".to_string());
     }
     if key_name == "JCODE_MUSE_SUBSCRIPTION_API_KEY" && env_file == "muse-subscription.env" {
         crate::auth::muse::ensure_enabled().ok()?;
@@ -47,6 +53,30 @@ pub fn openai_compatible_profile_is_configured(profile: OpenAiCompatibleProfile)
         )
         .is_some();
     }
+    // OpenCode Zen free tier: usable without any saved key. Only claim the
+    // shared compatible slot when no paid sibling or other direct profile is
+    // configured, otherwise autodetection would see two matches and give up.
+    if profile.id == "opencode" {
+        let resolved = resolve_openai_compatible_profile_endpoint(profile, None);
+        if load_api_key_from_env_or_config(&resolved.api_key_env, &resolved.env_file).is_some() {
+            return true;
+        }
+        if load_env_value_from_env_or_config(
+            OPENAI_COMPAT_LOCAL_ENABLED_ENV,
+            &resolved.env_file,
+        )
+        .map(|value| parse_bool_like(&value))
+        .unwrap_or(false)
+        {
+            return true;
+        }
+        return !openai_compatible_profiles().iter().copied().any(|candidate| {
+            candidate.id != profile.id
+                && load_api_key_from_env_or_config(candidate.api_key_env, candidate.env_file)
+                    .is_some()
+        });
+    }
+
     // When a named config profile (`[providers.<name>]`, selected via
     // `--provider-profile`) is active, its credentials live under the runtime
     // env vars set by `apply_named_provider_profile_env`, not the built-in

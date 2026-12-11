@@ -13,9 +13,9 @@ pub const OPENCODE_PROFILE: OpenAiCompatibleProfile = OpenAiCompatibleProfile {
     api_base: "https://opencode.ai/zen/v1",
     api_key_env: "OPENCODE_API_KEY",
     env_file: "opencode.env",
-    setup_url: "https://github.com/1jehuang/jcode#openai-compatible-providers",
-    default_model: Some("minimax-m2.7"),
-    requires_api_key: true,
+    setup_url: "https://opencode.ai/docs/zen/",
+    default_model: Some("deepseek-v4.1-flash-free"),
+    requires_api_key: false,
 };
 
 pub const OPENCODE_GO_PROFILE: OpenAiCompatibleProfile = OpenAiCompatibleProfile {

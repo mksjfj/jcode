@@ -1843,14 +1843,22 @@ impl App {
         if lines.len() > 2 {
             lines.push(String::new());
         }
-        lines.push(if api_key_optional {
+        let opencode_free = openai_compatible_profile
+            .map(|profile| profile.id == "opencode")
+            .unwrap_or(false);
+        lines.push(if opencode_free {
+            "OpenCode Zen miễn phí: nhấn Enter để dùng các model free (key \"public\"), hoặc dán API key nếu bạn có gói Go."
+                .to_string()
+        } else if api_key_optional {
             "Paste a key if your endpoint requires one, press Enter to skip, or /cancel."
                 .to_string()
         } else {
             "Paste your API key below, or /cancel.".to_string()
         });
         self.push_display_message(DisplayMessage::system(lines.join("\n")));
-        self.set_status_notice(if api_key_optional {
+        self.set_status_notice(if opencode_free {
+            "Đăng nhập: OpenCode miễn phí..."
+        } else if api_key_optional {
             "Login: optional key..."
         } else {
             "Login: paste key..."

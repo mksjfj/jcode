@@ -47,7 +47,15 @@ pub async fn validate_api_key_with_client(
     api_key: &str,
     base_url_override: Option<&str>,
 ) -> ApiKeyValidationOutcome {
-    let key = api_key.trim();
+    let mut key = api_key.trim();
+    if key.is_empty()
+        && matches!(
+            provider.target,
+            LoginProviderTarget::OpenAiCompatible(profile) if profile.id == "opencode"
+        )
+    {
+        key = "public";
+    }
     if key.is_empty() {
         return ApiKeyValidationOutcome::Rejected {
             status: 400,
@@ -161,7 +169,16 @@ pub fn save_api_key_for_provider(
     provider: LoginProviderDescriptor,
     raw_key: &str,
 ) -> Result<SavedApiKeyLogin> {
-    let key = crate::provider_catalog::normalize_pasted_api_key(raw_key);
+    let mut key = crate::provider_catalog::normalize_pasted_api_key(raw_key);
+    if key.is_empty()
+        && matches!(
+            provider.target,
+            LoginProviderTarget::OpenAiCompatible(profile) if profile.id == "opencode"
+        )
+    {
+        // Upstream OpenCode sends the literal "public" key for free models.
+        key = "public".to_string();
+    }
     anyhow::ensure!(!key.is_empty(), "API key cannot be empty.");
 
     let saved = match provider.target {

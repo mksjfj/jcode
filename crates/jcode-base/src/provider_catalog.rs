@@ -35,6 +35,21 @@ pub fn api_base_uses_localhost(raw: &str) -> bool {
     ip_addr_from_host(&host).is_some()
 }
 
+/// OpenCode Zen's free tier authenticates with the literal key `public`,
+/// matching the upstream OpenCode client. A missing key also means free tier.
+pub fn opencode_free_tier_active() -> bool {
+    load_api_key_from_env_or_config("OPENCODE_API_KEY", "opencode.env")
+        .map(|key| key.trim().eq_ignore_ascii_case("public"))
+        .unwrap_or(true)
+}
+
+/// Free OpenCode Zen models. This is a predicate rather than a fixed roster so
+/// models OpenCode adds later appear through the live `/models` catalog.
+pub fn opencode_model_is_free(model: &str) -> bool {
+    let model = model.trim().to_ascii_lowercase();
+    model.ends_with("-free") || model == "big-pickle"
+}
+
 pub fn resolve_openai_compatible_profile(
     profile: OpenAiCompatibleProfile,
 ) -> ResolvedOpenAiCompatibleProfile {
@@ -50,6 +65,7 @@ pub fn resolve_openai_compatible_profile_with_api_key_hint(
     // model, which has different content-use implications.
     if profile.id != OPENAI_COMPAT_PROFILE.id
         && profile.id != "muse-subscription"
+        && !(profile.id == "opencode" && opencode_free_tier_active())
         && let Some(newest_model) =
             newest_released_model_for_resolved_openai_compatible_profile(profile.id, &resolved)
     {
@@ -332,6 +348,20 @@ pub fn openai_compatible_profile_static_models(profile: OpenAiCompatibleProfile)
 
     match profile.id {
         "opencode" => {
+            // Free-tier models first: they are the only ones selectable with
+            // the shared "public" key. The live catalog replaces this list.
+            push("deepseek-v4.1-flash-free");
+            push("mimo-v2.6-flash-free");
+            push("nemotron-3.5-lightning-free");
+            push("nemotron-3.5-super-vl-free");
+            push("hy4-flash-free");
+            push("big-pickle");
+            push("iceman-free");
+            push("jev-1.13-free");
+            push("seaglass-alpha-free");
+            push("subq-savant-1.4-free");
+            push("muse-ember-1.1-free");
+            push("flint-v1.1-free");
             push("minimax-m2.7");
             push("kimi-k2.5");
             push("glm-4.7");
@@ -635,6 +665,10 @@ pub fn openai_compatible_profile_static_models(profile: OpenAiCompatibleProfile)
             push("gemini-2.0-flash-lite");
         }
         _ => {}
+    }
+
+    if profile.id == "opencode" && opencode_free_tier_active() {
+        models.retain(|model| opencode_model_is_free(model));
     }
 
     models

@@ -25,12 +25,15 @@ pub(crate) fn cached_live_models_for_openai_compatible_profile(
         return None;
     }
 
-    let models = cache
+    let mut models = cache
         .models
         .into_iter()
         .map(|model| model.id.trim().to_string())
         .filter(|model| !model.is_empty())
         .collect::<Vec<_>>();
+    if resolved.id == "opencode" && crate::provider_catalog::opencode_free_tier_active() {
+        models.retain(|model| crate::provider_catalog::opencode_model_is_free(model));
+    }
     if models.is_empty() {
         None
     } else {
