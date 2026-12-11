@@ -734,7 +734,7 @@ pub fn format_external_auth_review_candidates_markdown(
     candidates: &[ExternalAuthReviewCandidate],
 ) -> String {
     let mut message = String::from(
-        "**Auto Import Existing Logins**\n\nFound existing logins that jcode can reuse. Nothing has been imported yet.\n\nReply with `a` to approve all, `1,3` to approve specific sources, or `/cancel` to abort.\n",
+        "**Tự động nhập đăng nhập có sẵn**\n\njcode tìm thấy đăng nhập có thể dùng lại. Chưa nhập gì cả.\n\nTrả lời `a` để duyệt tất cả, `1,3` để duyệt nguồn cụ thể, hoặc `/cancel` để hủy.\n",
     );
     for (index, candidate) in candidates.iter().enumerate() {
         message.push_str(&format!(

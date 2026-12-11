@@ -71,12 +71,12 @@ fn new_login_account_entries() -> Vec<crate::tui::PickerEntry> {
     [("claude", "Claude"), ("openai", "OpenAI")]
         .into_iter()
         .map(|(provider_id, provider_name)| PickerEntry {
-            name: format!("{provider_name} · Add another account"),
+            name: format!("{provider_name} · Thêm tài khoản khác"),
             options: vec![PickerOption {
                 provider: provider_id.to_string(),
-                api_method: "new account".to_string(),
+                api_method: "tài khoản mới".to_string(),
                 available: true,
-                detail: "Sign in with a new account label without replacing saved credentials"
+                detail: "Đăng nhập bằng nhãn tài khoản mới mà không thay thế thông tin đã lưu"
                     .to_string(),
                 estimated_reference_cost_micros: None,
             }],
@@ -538,10 +538,10 @@ mod account_display_tests {
         let entries = new_login_account_entries();
         assert_eq!(entries.len(), 2);
         for (entry, provider) in entries.iter().zip(["claude", "openai"]) {
-            assert!(entry.name.contains("Add another account"));
+            assert!(entry.name.contains("Thêm tài khoản khác"));
             assert_eq!(entry.options.len(), 1);
             assert!(entry.options[0].available);
-            assert_eq!(entry.options[0].api_method, "new account");
+            assert_eq!(entry.options[0].api_method, "tài khoản mới");
             assert!(!entry.is_current);
             assert!(!entry.is_default);
             assert!(matches!(&entry.action,

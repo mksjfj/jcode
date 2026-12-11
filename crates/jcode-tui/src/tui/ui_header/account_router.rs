@@ -1049,7 +1049,7 @@ mod tests {
             "",
             None,
         ));
-        assert!(rendered.contains("No auto-routing accounts"));
+        assert!(rendered.contains("Chưa có tài khoản auto-routing"));
         assert!(rendered.contains("/login"));
     }
 

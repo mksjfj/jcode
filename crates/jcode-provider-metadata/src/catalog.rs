@@ -581,7 +581,7 @@ pub const ANTHROPIC_API_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderD
 
 pub const AUTO_IMPORT_LOGIN_PROVIDER: LoginProviderDescriptor = LoginProviderDescriptor {
     id: "auto-import",
-    display_name: "Auto Import",
+    display_name: "Nhập tự động",
     auth_kind: LoginProviderAuthKind::Local,
     auth_state_key: LoginProviderAuthStateKey::ExternalImport,
     auth_status_method: "Reuse detected logins",

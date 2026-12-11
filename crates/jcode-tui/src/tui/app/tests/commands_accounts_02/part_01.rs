@@ -379,13 +379,13 @@ fn test_account_openai_command_opens_account_picker() {
             picker
                 .entries
                 .iter()
-                .any(|entry| entry.name == "new account")
+                .any(|entry| entry.name == "tài khoản mới")
         );
         assert!(
             picker
                 .entries
                 .iter()
-                .any(|entry| entry.name == "replace account")
+                .any(|entry| entry.name == "thay tài khoản")
         );
         assert!(
             !picker

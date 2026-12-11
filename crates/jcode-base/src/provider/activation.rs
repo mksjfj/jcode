@@ -62,7 +62,7 @@ impl RuntimeProviderId {
             Self::Copilot => "GitHub Copilot",
             Self::Gemini => "Gemini",
             Self::Antigravity => "Antigravity",
-            Self::AutoImport => "Auto Import",
+            Self::AutoImport => "Nhập tự động",
         }
     }
 }

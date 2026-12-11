@@ -247,7 +247,7 @@ pub(super) fn inventory_lines(
     }
     if lines.is_empty() {
         lines.push(Line::from(Span::styled(
-            "No auto-routing accounts · /login to add credential",
+            "Chưa có tài khoản auto-routing · /login để thêm thông tin đăng nhập",
             Style::default().fg(dim_color()),
         )));
     }

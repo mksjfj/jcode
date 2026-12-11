@@ -1589,7 +1589,7 @@ fn render_overview_framed(data: &InfoWidgetData, inner: Rect) -> Option<Framed> 
     lines.truncate(inner.height as usize);
 
     let title = match page.kind {
-        InfoPageKind::CompactOnly => "Overview",
+        InfoPageKind::CompactOnly => "Tổng quan",
         InfoPageKind::MemoryExpanded => "Overview · memory",
     };
     let mut framed = Framed::body(lines).title(frame::label(title));

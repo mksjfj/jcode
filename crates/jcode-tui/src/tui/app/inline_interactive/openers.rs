@@ -125,19 +125,19 @@ impl App {
                             provider.target,
                             crate::provider_catalog::LoginProviderTarget::AutoImport
                         ) {
-                            "detected"
+                            "đã phát hiện"
                         } else {
-                            "configured"
+                            "đã cấu hình"
                         }
                     }
                     crate::auth::AuthState::Expired => "attention",
-                    crate::auth::AuthState::NotConfigured => "setup",
+                    crate::auth::AuthState::NotConfigured => "thiết lập",
                 };
                 let provider_label = if matches!(
                     provider.target,
                     crate::provider_catalog::LoginProviderTarget::AutoImport
                 ) {
-                    "import"
+                    "nhập"
                 } else {
                     provider.auth_kind.label()
                 };
@@ -176,12 +176,12 @@ impl App {
                     self.provider.oauth_account_label().as_deref(),
                 );
             let auto_api_key_entry = PickerEntry {
-                name: "Paste an API key".to_string(),
+                name: "Dán API key".to_string(),
                 options: vec![PickerOption {
                     provider: "auto-detect".to_string(),
                     api_method: "API key".to_string(),
                     available: true,
-                    detail: "Auto-detects Anthropic, OpenAI, OpenRouter, Gemini, xAI, Groq, Hugging Face & more".to_string(),
+                    detail: "Tự nhận diện Anthropic, OpenAI, OpenRouter, Gemini, xAI, Groq, Hugging Face và hơn nữa".to_string(),
                     estimated_reference_cost_micros: None,
                 }],
                 action: PickerAction::AutoApiKey,
@@ -263,12 +263,12 @@ impl App {
             if !hidden_entries.is_empty() {
                 let hidden_count = hidden_entries.len();
                 starter_entries.push(PickerEntry {
-                    name: format!("More providers ({})…", hidden_count),
+                    name: format!("Thêm nhà cung cấp ({})…", hidden_count),
                     options: vec![PickerOption {
                         provider: "all".to_string(),
                         api_method: "expand".to_string(),
                         available: true,
-                        detail: "OpenRouter, Ollama, DeepSeek, Groq, Bedrock, Custom · or type to filter".to_string(),
+                        detail: "OpenRouter, Ollama, DeepSeek, Groq, Bedrock, Tùy chỉnh · hoặc gõ để lọc".to_string(),
                         estimated_reference_cost_micros: None,
                     }],
                     action: PickerAction::ExpandLoginProviders,

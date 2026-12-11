@@ -418,13 +418,13 @@ impl App {
                 provider.display_name.to_string(),
                 provider.auth_kind.label().to_string(),
                 if assessment.is_available() {
-                    "configured"
+                    "đã cấu hình"
                 } else {
-                    "attention"
+                    "cần chú ý"
                 }
                 .to_string(),
                 format!(
-                    "{} · manage / refresh · {}",
+                    "{} · quản lý / làm mới · {}",
                     assessment.method_detail, provider.menu_detail
                 ),
                 // Reuse /login's provider-specific refresh/setup handler. Never
@@ -608,7 +608,7 @@ impl App {
                 provider: "Claude".to_string(),
                 api_method: "new".to_string(),
                 available: true,
-                detail: format!("create {}", next_claude),
+                detail: format!("tạo {}", next_claude),
                 estimated_reference_cost_micros: None,
             }],
             action: crate::tui::PickerAction::Account(crate::tui::AccountPickerAction::Add {
@@ -632,7 +632,7 @@ impl App {
                 provider: "OpenAI".to_string(),
                 api_method: "new".to_string(),
                 available: true,
-                detail: format!("create {}", next_openai),
+                detail: format!("tạo {}", next_openai),
                 estimated_reference_cost_micros: None,
             }],
             action: crate::tui::PickerAction::Account(crate::tui::AccountPickerAction::Add {
@@ -816,12 +816,12 @@ impl App {
         }
 
         models.push(crate::tui::PickerEntry {
-            name: "new account".to_string(),
+            name: "tài khoản mới".to_string(),
             options: vec![crate::tui::PickerOption {
                 provider: "Claude".to_string(),
                 api_method: "new".to_string(),
                 available: true,
-                detail: format!("create {}", next_label),
+                detail: format!("tạo {}", next_label),
                 estimated_reference_cost_micros: None,
             }],
             action: crate::tui::PickerAction::Account(crate::tui::AccountPickerAction::Add {
@@ -846,7 +846,7 @@ impl App {
             .or_else(|| accounts.first().map(|account| account.label.clone()))
             .unwrap_or_else(crate::auth::claude::primary_account_label);
         models.push(crate::tui::PickerEntry {
-            name: "replace account".to_string(),
+            name: "thay tài khoản".to_string(),
             options: vec![crate::tui::PickerOption {
                 provider: "Claude".to_string(),
                 api_method: "replace".to_string(),
@@ -945,12 +945,12 @@ impl App {
         }
 
         models.push(crate::tui::PickerEntry {
-            name: "new account".to_string(),
+            name: "tài khoản mới".to_string(),
             options: vec![crate::tui::PickerOption {
                 provider: "OpenAI".to_string(),
                 api_method: "new".to_string(),
                 available: true,
-                detail: format!("create {}", next_label),
+                detail: format!("tạo {}", next_label),
                 estimated_reference_cost_micros: None,
             }],
             action: crate::tui::PickerAction::Account(crate::tui::AccountPickerAction::Add {
@@ -975,7 +975,7 @@ impl App {
             .or_else(|| accounts.first().map(|account| account.label.clone()))
             .unwrap_or_else(crate::auth::codex::primary_account_label);
         models.push(crate::tui::PickerEntry {
-            name: "replace account".to_string(),
+            name: "thay tài khoản".to_string(),
             options: vec![crate::tui::PickerOption {
                 provider: "OpenAI".to_string(),
                 api_method: "replace".to_string(),

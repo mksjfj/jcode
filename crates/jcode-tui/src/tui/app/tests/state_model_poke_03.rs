@@ -2248,8 +2248,8 @@ fn test_login_picker_starts_collapsed_with_more_providers_and_expands_on_enter()
             "OpenAI",
             "Anthropic/Claude",
             "Google (Antigravity)",
-            "Paste an API key",
-            "Auto Import",
+            "Dán API key",
+            "Nhập tự động",
         ],
         "starter view should list OpenAI, Anthropic/Claude, Google (Antigravity), Paste an API key, Auto Import first; got {:?}",
         starter_names
