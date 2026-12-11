@@ -129,7 +129,7 @@ fn runtime_rows(data: &InfoWidgetData) -> Vec<RuntimeRow> {
                 icon: "",
                 icon_color: muted,
                 text: if rows.is_empty() {
-                    "Loading…".into()
+                    "Đang tải…".into()
                 } else {
                     String::new()
                 },

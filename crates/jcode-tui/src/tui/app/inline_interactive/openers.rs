@@ -178,8 +178,8 @@ impl App {
             let auto_api_key_entry = PickerEntry {
                 name: "Dán API key".to_string(),
                 options: vec![PickerOption {
-                    provider: "auto-detect".to_string(),
-                    api_method: "API key".to_string(),
+                    provider: "tự nhận diện".to_string(),
+                    api_method: "khóa API".to_string(),
                     available: true,
                     detail: "Tự nhận diện Anthropic, OpenAI, OpenRouter, Gemini, xAI, Groq, Hugging Face và hơn nữa".to_string(),
                     estimated_reference_cost_micros: None,
@@ -265,8 +265,8 @@ impl App {
                 starter_entries.push(PickerEntry {
                     name: format!("Thêm nhà cung cấp ({})…", hidden_count),
                     options: vec![PickerOption {
-                        provider: "all".to_string(),
-                        api_method: "expand".to_string(),
+                        provider: "tất cả".to_string(),
+                        api_method: "mở rộng".to_string(),
                         available: true,
                         detail: "OpenRouter, Ollama, DeepSeek, Groq, Bedrock, Tùy chỉnh · hoặc gõ để lọc".to_string(),
                         estimated_reference_cost_micros: None,
@@ -294,12 +294,12 @@ impl App {
             models.insert(
                 0,
                 PickerEntry {
-                    name: "All providers".to_string(),
+                    name: "Tất cả nhà cung cấp".to_string(),
                     options: vec![PickerOption {
-                        provider: "all".to_string(),
+                        provider: "tất cả".to_string(),
                         api_method: "logout".to_string(),
                         available: true,
-                        detail: "Log out of every provider with a saved session".to_string(),
+                        detail: "Đăng xuất khỏi mọi nhà cung cấp có phiên đã lưu".to_string(),
                         estimated_reference_cost_micros: None,
                     }],
                     action: PickerAction::LogoutAll,
