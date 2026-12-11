@@ -1472,7 +1472,7 @@ impl App {
 
         let auth = crate::auth::AuthStatus::check_fast();
         if !auth.has_any_available() {
-            return vec![("Log in to get started".to_string(), "/login".to_string())];
+            return vec![("Đăng nhập để bắt đầu".to_string(), "/login".to_string())];
         }
 
         Vec::new()

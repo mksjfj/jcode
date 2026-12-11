@@ -119,9 +119,9 @@ fn lozenge_pill_spans(label: &str, filled: bool) -> Vec<Span<'static>> {
 /// and fill carry the selection visually so no instruction sentence is needed.
 fn yes_no_pill_line(yes_highlighted: bool, align: Alignment) -> Line<'static> {
     let mut spans = Vec::new();
-    spans.extend(lozenge_pill_spans("Yes", yes_highlighted));
+    spans.extend(lozenge_pill_spans("Có", yes_highlighted));
     spans.push(Span::raw("   "));
-    spans.extend(lozenge_pill_spans("No", !yes_highlighted));
+    spans.extend(lozenge_pill_spans("Không", !yes_highlighted));
     Line::from(spans).alignment(align)
 }
 
@@ -187,7 +187,7 @@ fn import_summary_pills_line(
 ) -> Line<'static> {
     use crate::tui::ImportSummaryPill as Pill;
     let mut spans = Vec::new();
-    spans.extend(lozenge_pill_spans("Continue", focused == Pill::Continue));
+    spans.extend(lozenge_pill_spans("Tiếp tục", focused == Pill::Continue));
     spans.push(Span::raw("   "));
     spans.extend(lozenge_pill_spans(
         "Nhập ít hơn",

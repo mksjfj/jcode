@@ -11,16 +11,16 @@ struct Tip {
 
 fn all_tips() -> Vec<Tip> {
     let mut tips = vec![
-        "Ctrl+J / Ctrl+K to jump between user prompts (Cmd+J / Cmd+K on macOS terminals that forward Command)",
-        "Ctrl+Shift+J / Ctrl+Shift+K to scroll the chat down and up one line",
-        "Ctrl+G to bookmark your scroll position - press again to teleport back",
-        "Swarms form automatically when multiple sessions share a repo - they coordinate plans, share context, and track file conflicts",
-        "Memories are stored in a graph with semantic embeddings - recall finds related facts even if you use different words",
-        "Ambient mode runs background cycles while you're away - maintaining memories, compacting context, and doing proactive work",
-        "Ambient cycles can email you a summary and you can reply with directives for the next run",
-        "Alt+B moves a long-running tool to the background - the agent continues and can check on it later with the `bg` tool",
-        "Most terminals can be configured to copy text on highlight - no Ctrl+C needed. Check your terminal's settings for 'copy on select'",
-        "Alt+G shows the git commit log of your project. /diff cycles diff mode: Off, Inline, Pinned, File. Shift+Tab cycles favorited models. Pinned shows all diffs in a side pane. File shows the full file with changes highlighted, synced to your scroll position",
+        "Ctrl+J / Ctrl+K để nhảy giữa các lời nhắc người dùng (Cmd+J / Cmd+K trên terminal macOS có chuyển Command)",
+        "Ctrl+Shift+J / Ctrl+Shift+K để cuộn chat xuống/lên một dòng",
+        "Ctrl+G để đánh dấu vị trí cuộn - nhấn lại để quay về",
+        "Swarm tự hình thành khi nhiều phiên dùng chung một repo - chúng phối hợp kế hoạch, chia sẻ ngữ cảnh và theo dõi xung đột tệp",
+        "Bộ nhớ được lưu trong đồ thị với embedding ngữ nghĩa - truy hồi tìm được sự kiện liên quan kể cả khi bạn dùng từ khác",
+        "Chế độ nền chạy chu kỳ khi bạn vắng mặt - duy trì bộ nhớ, nén ngữ cảnh và làm việc chủ động",
+        "Chu kỳ nền có thể gửi email tóm tắt và bạn có thể trả lời bằng chỉ dẫn cho lần chạy sau",
+        "Alt+B đưa công cụ chạy lâu xuống nền - agent tiếp tục làm việc và có thể kiểm tra sau bằng công cụ `bg`",
+        "Hầu hết terminal có thể bật sao chép khi bôi đen - không cần Ctrl+C. Kiểm tra cài đặt terminal mục 'copy on select'",
+        "Alt+G hiện git log của dự án. /diff xoay vòng chế độ diff: Tắt, Nội tuyến, Ghim, Tệp. Shift+Tab xoay vòng model yêu thích. Ghim hiện mọi diff ở khung bên. Tệp hiện toàn bộ tệp với thay đổi được tô sáng, đồng bộ theo vị trí cuộn",
     ];
     if crate::config::config().features.mermaid {
         tips.insert(3, "```mermaid code blocks render as diagrams");
@@ -118,7 +118,7 @@ pub(super) fn render_tips_widget(inner: Rect) -> super::frame::Framed {
     super::frame::Framed::body(lines)
         .title(Line::from(vec![
             Span::styled("💡 ", Style::default().fg(rgb(255, 210, 80))),
-            super::frame::label("Did you know?"),
+            super::frame::label("Bạn có biết?"),
         ]))
         .footer(super::frame::dim(format!("rotates {TIP_CYCLE_SECONDS}s")))
 }
