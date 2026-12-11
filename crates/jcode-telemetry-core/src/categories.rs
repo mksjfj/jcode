@@ -60,25 +60,25 @@ impl TelemetryCategory {
 
     pub fn label(self) -> &'static str {
         match self {
-            TelemetryCategory::Content => "Prompts and transcripts",
-            TelemetryCategory::Usage => "Basic usage stats",
-            TelemetryCategory::Crashes => "Crash reports",
-            TelemetryCategory::Features => "Feature usage",
-            TelemetryCategory::Cost => "Token and cost usage",
-            TelemetryCategory::Accounts => "Connected accounts",
+            TelemetryCategory::Content => "Lời nhắc và bản ghi",
+            TelemetryCategory::Usage => "Thống kê sử dụng cơ bản",
+            TelemetryCategory::Crashes => "Báo cáo sự cố",
+            TelemetryCategory::Features => "Sử dụng tính năng",
+            TelemetryCategory::Cost => "Token và chi phí",
+            TelemetryCategory::Accounts => "Tài khoản đã kết nối",
         }
     }
 
     pub fn caption(self) -> &'static str {
         match self {
             TelemetryCategory::Content => {
-                "Prompts, responses, reasoning, code, and tool input/output"
+                "Lời nhắc, phản hồi, suy luận, mã và đầu vào/đầu ra công cụ"
             }
-            TelemetryCategory::Usage => "Sessions, active days, version, installs and updates",
-            TelemetryCategory::Crashes => "Lets us see and fix crashes",
-            TelemetryCategory::Features => "Onboarding steps, commands and tools used, feedback",
-            TelemetryCategory::Cost => "Model, provider, and token counts per request",
-            TelemetryCategory::Accounts => "Which providers are connected, with account email",
+            TelemetryCategory::Usage => "Phiên, ngày hoạt động, phiên bản, cài đặt và cập nhật",
+            TelemetryCategory::Crashes => "Giúp chúng tôi xem và sửa sự cố",
+            TelemetryCategory::Features => "Bước onboarding, lệnh và công cụ đã dùng, phản hồi",
+            TelemetryCategory::Cost => "Số lượng mô hình, nhà cung cấp và token mỗi yêu cầu",
+            TelemetryCategory::Accounts => "Nhà cung cấp nào đã kết nối, kèm email tài khoản",
         }
     }
 

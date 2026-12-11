@@ -361,7 +361,9 @@ impl App {
     }
 
     pub fn set_status_notice(&mut self, text: impl Into<String>) {
-        self.status_notice = Some((text.into(), Instant::now()));
+        let text: String = text.into();
+        let text = jcode_env::i18n::tr_owned(&text);
+        self.status_notice = Some((text, Instant::now()));
     }
 
     /// Drop a status notice whose display window has passed and report whether

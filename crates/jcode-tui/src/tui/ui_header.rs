@@ -943,14 +943,14 @@ fn account_router_lines(
             app.startup_oauth_account_label().as_deref(),
         ) {
             Some(lines) if !lines.is_empty() => (
-                format!("Account router on {host} · /account to manage · /login to add"),
+                format!("Router tài khoản trên {host} · /account để quản lý · /login để thêm"),
                 lines,
             ),
             _ => (format!("/login to authenticate on {host}"), Vec::new()),
         }
     } else {
         (
-            "Account router · /account to manage · /login to add credential".to_string(),
+            "Router tài khoản · /account để quản lý · /login để thêm thông tin đăng nhập".to_string(),
             account_router::lines(
                 auth,
                 active,
@@ -1050,7 +1050,7 @@ fn build_header_lines_with_auth(
     lines
 }
 
-/// Build the "Updates" rounded box (unseen release notes) so it can be
+/// Build the "Cập nhật" rounded box (unseen release notes) so it can be
 /// rendered inside the top padding above the header. `max_lines` bounds the
 /// total height including the box borders; entries beyond the budget are
 /// collapsed into a "…N more" line. Returns an empty vec when there are no
@@ -1104,7 +1104,7 @@ fn updates_box_lines_from_entries(
     }
 
     render_rounded_box(
-        "Updates",
+        "Cập nhật",
         content,
         w.saturating_sub(2),
         Style::default().fg(dim_color()),

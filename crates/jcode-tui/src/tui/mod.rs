@@ -1516,7 +1516,7 @@ impl OnboardingLoginChoice {
             Self::OpenAi => "OpenAI",
             Self::Claude => "Claude",
             Self::ApiKey => "API key",
-            Self::Skip => "Skip",
+            Self::Skip => "Bỏ qua",
         }
     }
 

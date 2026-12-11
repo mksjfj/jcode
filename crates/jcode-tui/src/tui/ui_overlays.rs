@@ -25,7 +25,7 @@ pub(super) fn draw_changelog_overlay(
 
     if groups.is_empty() {
         lines.push(Line::from(Span::styled(
-            "No changelog entries available.",
+            "Không có mục changelog.",
             Style::default().fg(dim_color()),
         )));
     } else {
@@ -76,7 +76,7 @@ pub(super) fn draw_changelog_overlay(
                 .add_modifier(Modifier::BOLD),
         ))
         .title_bottom(Line::from(Span::styled(
-            " Esc to close · drag to select, release to copy · wheel/j/k scroll ",
+            " Esc để đóng · kéo để chọn, thả để copy · lăn chuột hoặc j/k để cuộn ",
             Style::default().fg(dim_color()),
         )))
         .borders(Borders::ALL)
@@ -146,7 +146,7 @@ pub(super) fn draw_commit_log_overlay(
         .borders(Borders::ALL)
         .title(format!(" Commit log: {} ", overlay.title))
         .title_bottom(Line::from(Span::styled(
-            " j/k move, d/u page, g/G top/bottom, c copy hash, q/Esc close ",
+            " j/k di chuyển, d/u lật trang, g/G đầu/cuối, c copy hash, q/Esc đóng ",
             Style::default().fg(dim_color()),
         )));
     let inner = block.inner(area);
@@ -245,7 +245,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
             Span::styled("    ", Style::default()),
             Span::styled(cmd.to_string(), cmd_style),
             Span::styled("  ", Style::default()),
-            Span::styled(desc.to_string(), desc_style),
+            Span::styled(jcode_env::i18n::tr(desc).to_string(), desc_style),
         ])
     };
 
@@ -254,13 +254,13 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
         Line::from(vec![
             Span::styled("    ", Style::default()),
             Span::styled(format!("{:<22}", key), key_style),
-            Span::styled(desc.to_string(), desc_style),
+            Span::styled(jcode_env::i18n::tr(desc).to_string(), desc_style),
         ])
     };
 
     lines.push(Line::from(""));
 
-    lines.push(Line::from(Span::styled("  Commands", section_style)));
+    lines.push(Line::from(Span::styled("  Lệnh", section_style)));
     lines.push(Line::from(""));
     lines.push(help_entry("/help", "Show this help overlay"));
     lines.push(help_entry(
@@ -354,7 +354,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
     lines.push(separator());
     lines.push(Line::from(""));
 
-    lines.push(Line::from(Span::styled("  Session", section_style)));
+    lines.push(Line::from(Span::styled("  Phiên", section_style)));
     lines.push(Line::from(""));
     lines.push(help_entry("/clear", "Clear conversation and start fresh"));
     lines.push(help_entry(
@@ -444,7 +444,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
     lines.push(separator());
     lines.push(Line::from(""));
 
-    lines.push(Line::from(Span::styled("  Memory & Swarm", section_style)));
+    lines.push(Line::from(Span::styled("  Bộ nhớ & Swarm", section_style)));
     lines.push(Line::from(""));
     lines.push(help_entry("/memory [on|off]", "Toggle memory features"));
     lines.push(help_entry(
@@ -461,7 +461,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
     lines.push(separator());
     lines.push(Line::from(""));
 
-    lines.push(Line::from(Span::styled("  Auth & Accounts", section_style)));
+    lines.push(Line::from(Span::styled("  Xác thực & Tài khoản", section_style)));
     lines.push(Line::from(""));
     lines.push(help_entry("/auth", "Show authentication status"));
     lines.push(help_entry(
@@ -485,7 +485,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
     lines.push(separator());
     lines.push(Line::from(""));
 
-    lines.push(Line::from(Span::styled("  System", section_style)));
+    lines.push(Line::from(Span::styled("  Hệ thống", section_style)));
     lines.push(Line::from(""));
     lines.push(help_entry("/reload", "Reload to newer binary if available"));
     lines.push(help_entry(
@@ -508,7 +508,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
         "/debug-visual",
         "Enable visual debugging for TUI issues",
     ));
-    lines.push(help_entry("/quit", "Exit jcode"));
+    lines.push(help_entry("/quit", "Thoát jcode"));
 
     // The sections above are hand-curated for ordering, but they drift as
     // commands are added. Anything registered and not already shown gets listed
@@ -530,7 +530,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
         lines.push(Line::from(""));
         lines.push(separator());
         lines.push(Line::from(""));
-        lines.push(Line::from(Span::styled("  More commands", section_style)));
+        lines.push(Line::from(Span::styled("  Lệnh khác", section_style)));
         lines.push(Line::from(""));
         for (name, desc) in uncovered {
             lines.push(help_entry(name, desc));
@@ -543,10 +543,10 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
         lines.push(separator());
         lines.push(Line::from(""));
 
-        lines.push(Line::from(Span::styled("  Skills", section_style)));
+        lines.push(Line::from(Span::styled("  Kỹ năng", section_style)));
         lines.push(Line::from(""));
         for skill in &skills {
-            lines.push(help_entry(&format!("/{}", skill), "Activate skill"));
+            lines.push(help_entry(&format!("/{}", skill), "Kích hoạt kỹ năng"));
         }
     }
 
@@ -554,7 +554,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
     lines.push(separator());
     lines.push(Line::from(""));
 
-    lines.push(Line::from(Span::styled("  Navigation", section_style)));
+    lines.push(Line::from(Span::styled("  Điều hướng", section_style)));
     lines.push(Line::from(""));
     lines.push(key_entry("PageUp / PageDown", "Scroll history"));
     lines.push(key_entry("Up / Down", "Scroll history (when input empty)"));
@@ -626,7 +626,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
     lines.push(separator());
     lines.push(Line::from(""));
 
-    lines.push(Line::from(Span::styled("  Input & Editing", section_style)));
+    lines.push(Line::from(Span::styled("  Nhập & Chỉnh sửa", section_style)));
     lines.push(Line::from(""));
     lines.push(key_entry(
         "Ctrl+C / Ctrl+D",
@@ -743,7 +743,7 @@ pub(super) fn draw_help_overlay(frame: &mut Frame, area: Rect, scroll: usize, ap
                 .add_modifier(Modifier::BOLD),
         ))
         .title_bottom(Line::from(Span::styled(
-            " Esc to close · mouse wheel/j/k scroll · Space/PageUp page · /help <cmd> for details ",
+            " Esc để đóng · lăn chuột hoặc j/k để cuộn · Space/PageUp lật trang · /help <lệnh> để xem chi tiết ",
             Style::default().fg(dim_color()),
         )))
         .borders(Borders::ALL)
@@ -771,7 +771,7 @@ pub(super) fn draw_model_status_overlay(
     let dim_style = Style::default().fg(dim_color());
 
     let mut lines: Vec<Line<'static>> = Vec::new();
-    lines.push(Line::from(Span::styled("  Model Status", title_style)));
+    lines.push(Line::from(Span::styled("  Trạng thái mô hình", title_style)));
     lines.push(Line::from(Span::styled(
         "  Live verification evidence for provider/model behavior in jcode",
         dim_style,
@@ -795,7 +795,7 @@ pub(super) fn draw_model_status_overlay(
 
     lines.push(Line::from(""));
     lines.push(Line::from(Span::styled(
-        "  ↑/↓ scroll, PgUp/PgDn page, c copy report, q/Esc close",
+        "  ↑/↓ cuộn, PgUp/PgDn lật trang, c copy báo cáo, q/Esc đóng",
         dim_style,
     )));
 

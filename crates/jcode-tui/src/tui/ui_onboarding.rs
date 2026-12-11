@@ -5,7 +5,7 @@
 //! unauthenticated / new user, or `/onboarding-preview`).
 //!
 //! Layout, top to bottom, vertically centered in the chat area:
-//!   1. "Welcome to jcode onboarding" title.
+//!   1. "Chào mừng đến với jcode" title.
 //!   2. The login / getting-started prompt.
 
 use super::dim_color;
@@ -29,7 +29,7 @@ fn push_esc_skip_hint(lines: &mut Vec<Line<'static>>, align: Alignment) {
     lines.push(Line::from(""));
     lines.push(
         Line::from(Span::styled(
-            "Esc to skip onboarding (log in later with /login).",
+            "Esc để bỏ qua onboarding (đăng nhập sau bằng /login).",
             Style::default().fg(dim_color()),
         ))
         .alignment(align),
@@ -176,7 +176,7 @@ fn login_choice_pill_lines(
 /// read a "Press Enter" instruction). Uses the same lozenge style as the Yes/No
 /// pills: a filled accent capsule when `focused`, a hollow outline otherwise.
 fn continue_pill_line(focused: bool, align: Alignment) -> Line<'static> {
-    Line::from(lozenge_pill_spans("Continue", focused)).alignment(align)
+    Line::from(lozenge_pill_spans("Tiếp tục", focused)).alignment(align)
 }
 
 /// The summary-screen action row. A new user can import the logins we found,
@@ -190,12 +190,12 @@ fn import_summary_pills_line(
     spans.extend(lozenge_pill_spans("Continue", focused == Pill::Continue));
     spans.push(Span::raw("   "));
     spans.extend(lozenge_pill_spans(
-        "Import less",
+        "Nhập ít hơn",
         focused == Pill::ImportLess,
     ));
     spans.push(Span::raw("   "));
     spans.extend(lozenge_pill_spans(
-        "Telemetry settings",
+        "Cài đặt telemetry",
         focused == Pill::Telemetry,
     ));
     Line::from(spans).alignment(align)
@@ -203,7 +203,7 @@ fn import_summary_pills_line(
 
 /// The telemetry settings sub-page: a preselected "Continue" pill on top, then
 /// one checkbox per telemetry category with a dim caption. Reached from the
-/// "Telemetry settings" pill on the import summary; Esc returns unchanged.
+/// "Cài đặt telemetry" pill on the import summary; Esc returns unchanged.
 fn telemetry_settings_lines(
     page: crate::tui::TelemetryPage,
     env_forced_off: bool,
@@ -213,18 +213,18 @@ fn telemetry_settings_lines(
     let dim = Style::default().fg(dim_color());
     let mut lines: Vec<Line<'static>> = vec![
         Line::from(Span::styled(
-            "Telemetry settings",
+            "Cài đặt telemetry",
             Style::default()
                 .fg(welcome_accent())
                 .add_modifier(Modifier::BOLD),
         ))
         .alignment(align),
         Line::from(""),
-        Line::from(lozenge_pill_spans("Continue", page.cursor == 0)).alignment(align),
+        Line::from(lozenge_pill_spans("Tiếp tục", page.cursor == 0)).alignment(align),
         Line::from(""),
     ];
 
-    // Same Yes/No two-column layout as the "Import less" page: a header row,
+    // Same Yes/No two-column layout as the "Nhập ít hơn" page: a header row,
     // then one row per category with a filled dot under the chosen column and
     // a dim caption beneath. Every row is padded to one block width so the
     // centered block stays left-aligned internally.
@@ -254,9 +254,9 @@ fn telemetry_settings_lines(
     lines.push(
         Line::from(vec![
             Span::raw("  "),
-            Span::styled(center_cell("Yes"), header_style),
+            Span::styled(center_cell("Có"), header_style),
             Span::raw(GAP),
-            Span::styled(center_cell("No"), header_style),
+            Span::styled(center_cell("Không"), header_style),
             Span::raw(pad(2 + COL_W * 2 + GAP.len())),
         ])
         .alignment(align),
@@ -308,7 +308,7 @@ fn telemetry_settings_lines(
     if env_forced_off {
         lines.push(
             Line::from(Span::styled(
-                "Your environment already disables telemetry (JCODE_NO_TELEMETRY).",
+                "Môi trường của bạn đã tắt telemetry (JCODE_NO_TELEMETRY).",
                 dim,
             ))
             .alignment(align),
@@ -316,7 +316,7 @@ fn telemetry_settings_lines(
     }
     lines.push(
         Line::from(Span::styled(
-            "Left/Right pick Yes/No. Esc goes back. Change later with /telemetry.",
+            "Trái/Phải chọn Có/Không. Esc quay lại. Đổi sau bằng /telemetry.",
             dim,
         ))
         .alignment(align),
@@ -407,9 +407,9 @@ fn import_two_column_lines(prompt: &crate::tui::LoginImportPrompt) -> Vec<Line<'
     out.push(
         Line::from(vec![
             Span::raw(" ".repeat(left_width)),
-            Span::styled(center_cell("Yes"), header_style),
+            Span::styled(center_cell("Có"), header_style),
             Span::raw(GAP),
-            Span::styled(center_cell("No"), header_style),
+            Span::styled(center_cell("Không"), header_style),
         ])
         .alignment(Alignment::Center),
     );
@@ -462,7 +462,7 @@ fn import_two_column_lines(prompt: &crate::tui::LoginImportPrompt) -> Vec<Line<'
 /// Welcome title line, rendered above the phase body.
 fn welcome_title_line() -> Line<'static> {
     Line::from(Span::styled(
-        "Welcome to jcode onboarding",
+        "Chào mừng đến với jcode",
         Style::default()
             .fg(welcome_accent())
             .add_modifier(Modifier::BOLD),
@@ -475,7 +475,7 @@ fn welcome_title_line() -> Line<'static> {
 /// what is selectable, so a one-liner is enough.
 fn keyboard_hint_line() -> Line<'static> {
     Line::from(Span::styled(
-        "Use your keyboard to navigate.",
+        "Dùng bàn phím để điều hướng.",
         Style::default().fg(dim_color()),
     ))
     .alignment(Alignment::Center)
@@ -502,7 +502,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     // the user to "log in again" right after they chose to import.
                     lines.push(
                         Line::from(Span::styled(
-                            "Importing your logins…",
+                            "Đang nhập thông tin đăng nhập…",
                             Style::default()
                                 .fg(welcome_accent())
                                 .add_modifier(Modifier::BOLD),
@@ -511,7 +511,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     );
                     lines.push(
                         Line::from(Span::styled(
-                            "Hang tight, this only takes a moment.",
+                            "Chờ chút, chỉ mất một lát.",
                             Style::default().fg(dim_color()),
                         ))
                         .alignment(align),
@@ -523,7 +523,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     let reason = error.unwrap_or_default();
                     lines.push(
                         Line::from(Span::styled(
-                            "We couldn't import those logins.",
+                            "Không thể nhập thông tin đăng nhập đó.",
                             Style::default()
                                 .fg(rgb(240, 180, 120))
                                 .add_modifier(Modifier::BOLD),
@@ -539,7 +539,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     lines.push(Line::from(""));
                     lines.push(
                         Line::from(Span::styled(
-                            "No problem - you can log in directly.",
+                            "Không sao - bạn có thể đăng nhập trực tiếp.",
                             Style::default()
                                 .fg(welcome_accent())
                                 .add_modifier(Modifier::BOLD),
@@ -548,7 +548,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     );
                     lines.push(
                         Line::from(Span::styled(
-                            "Press Enter to choose a provider (OpenAI, Anthropic, and more).",
+                            "Nhấn Enter để chọn nhà cung cấp (OpenAI, Anthropic, v.v.).",
                             Style::default().fg(dim_color()),
                         ))
                         .alignment(align),
@@ -559,7 +559,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     if let Some(agent) = repair_agent_label {
                         lines.push(
                             Line::from(Span::styled(
-                                format!("Press H to have {agent} help fix this for you."),
+                                format!("Nhấn H để {agent} giúp bạn sửa lỗi này."),
                                 Style::default().fg(welcome_accent()),
                             ))
                             .alignment(align),
@@ -569,7 +569,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                 None => {
                     lines.push(
                         Line::from(Span::styled(
-                            "First, log in to get started.",
+                            "Trước tiên, hãy đăng nhập để bắt đầu.",
                             Style::default()
                                 .fg(welcome_accent())
                                 .add_modifier(Modifier::BOLD),
@@ -578,7 +578,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     );
                     lines.push(
                         Line::from(Span::styled(
-                            "Press Enter to pick who to log in with (OpenAI, Anthropic, and more).",
+                            "Nhấn Enter để chọn đăng nhập bằng gì (OpenAI, Anthropic, v.v.).",
                             Style::default().fg(dim_color()),
                         ))
                         .alignment(align),
@@ -598,13 +598,13 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     // Summary screen (default): show what we detected as a
                     // read-only checkmarked list, then land the user on a
                     // preselected "Continue" pill that imports everything.
-                    // "Import less" opens the per-login list; "Telemetry
+                    // "Nhập ít hơn" opens the per-login list; "Telemetry
                     // settings" opens the telemetry sub-page.
                     let found = prompt.rows.len();
                     lines.push(
                         Line::from(Span::styled(
                             format!(
-                                "Choose how to get started. We found {found} existing login{}:",
+                                "Chọn cách bắt đầu. Tìm thấy {found} thông tin đăng nhập{}:",
                                 if found == 1 { "" } else { "s" }
                             ),
                             Style::default()
@@ -619,13 +619,13 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
                     lines.push(import_summary_pills_line(prompt.summary_pill, align));
                 }
                 Some(prompt) => {
-                    // Choose mode: a short "Import:" label, the Continue pill,
+                    // Choose mode: a short "Nhập:" label, the Continue pill,
                     // then the per-login rows. The interactive pill + rows show
                     // what is selectable, so we drop the old instruction prose
                     // and countdown sentence to keep the screen uncluttered.
                     lines.push(
                         Line::from(Span::styled(
-                            "Import:",
+                            "Nhập:",
                             Style::default()
                                 .fg(welcome_accent())
                                 .add_modifier(Modifier::BOLD),
@@ -650,7 +650,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
         OnboardingWelcomeKind::LoginOpenAi { choice } => {
             lines.push(
                 Line::from(Span::styled(
-                    "How would you like to log in?",
+                    "Bạn muốn đăng nhập thế nào?",
                     Style::default()
                         .fg(welcome_accent())
                         .add_modifier(Modifier::BOLD),
@@ -673,7 +673,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
             lines.push(Line::from(""));
             lines.push(
                 Line::from(Span::styled(
-                    format!("Continue where you left off in {cli_label}?"),
+                    format!("Tiếp tục chỗ đang dở trong {cli_label}?"),
                     Style::default()
                         .fg(welcome_accent())
                         .add_modifier(Modifier::BOLD),
@@ -688,7 +688,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
             lines.push(Line::from(""));
             lines.push(
                 Line::from(Span::styled(
-                    format!("Opens the resume menu automatically in {seconds_left}s…"),
+                    format!("Tự mở menu tiếp tục sau {seconds_left}s…"),
                     Style::default().fg(dim_color()),
                 ))
                 .alignment(align),
@@ -736,7 +736,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
             lines.push(Line::from(""));
             lines.push(
                 Line::from(Span::styled(
-                    format!("Press 1-{} or type anything to start", suggestions.len()),
+                    format!("Nhấn 1-{} hoặc gõ bất kỳ để bắt đầu", suggestions.len()),
                     Style::default().fg(dim_color()),
                 ))
                 .alignment(align),
@@ -752,7 +752,7 @@ fn welcome_body_lines(app: &dyn TuiState, width: u16) -> Vec<Line<'static>> {
 /// Vertical structure (top to bottom):
 ///   title, keyboard hint, gap, phase body.
 ///
-/// Telemetry is not explained up front: the "Telemetry settings" pill on the
+/// Telemetry is not explained up front: the "Cài đặt telemetry" pill on the
 /// import summary owns that, which keeps the first page clean.
 pub(super) fn draw_onboarding_welcome(frame: &mut Frame, app: &dyn TuiState, area: Rect) {
     if area.width < 4 || area.height < 6 {
@@ -826,26 +826,26 @@ fn serverless_page_lines(
     let text = |s: String, style: Style| Line::from(Span::styled(s, style)).alignment(align);
     let mut lines = vec![
         Line::from(""),
-        text("Serverless Jcode runtime".into(), accent),
+        text("Runtime Jcode serverless".into(), accent),
         text(
-            "Sessions keep running in the cloud, even when your laptop sleeps.".into(),
+            "Phiên vẫn chạy trên cloud, kể cả khi laptop ngủ.".into(),
             dim,
         ),
-        text("Tools still run on this computer by default.".into(), dim),
+        text("Công cụ vẫn chạy trên máy này theo mặc định.".into(), dim),
         Line::from(""),
         text(
             format!(
-                "Free: {} serverless session hours per user per month.",
+                "Miễn phí: {} giờ phiên serverless mỗi người dùng mỗi tháng.",
                 view.free_hours
             ),
             Style::default().fg(rgb(120, 200, 140)),
         ),
-        text("Local sessions remain unrestricted.".into(), dim),
+        text("Phiên cục bộ không bị giới hạn.".into(), dim),
         Line::from(""),
     ];
     match &view.step {
         Step::Choose => {
-            lines.push(text("Create your free account with:".into(), accent));
+            lines.push(text("Tạo tài khoản miễn phí bằng:".into(), accent));
             lines.push(Line::from(""));
             // Lay the options out as one aligned column: pills share a width
             // and captions are padded to a shared width, so every centered
@@ -882,16 +882,16 @@ fn serverless_page_lines(
             }
         }
         Step::EnterEmail => {
-            lines.push(text("Your email:".into(), accent));
+            lines.push(text("Email của bạn:".into(), accent));
             lines.push(text(format!("{}▏", view.input), Style::default()));
             lines.push(Line::from(""));
             lines.push(text(
-                "Enter to send a sign-in code · Esc to go back".into(),
+                "Enter để gửi mã đăng nhập · Esc để quay lại".into(),
                 dim,
             ));
         }
         Step::EnterCode { email } => {
-            lines.push(text(format!("We sent a 6-digit code to {email}"), accent));
+            lines.push(text(format!("Đã gửi mã 6 chữ số tới {email}"), accent));
             let mut code: String = view.input.clone();
             while code.chars().count() < 6 {
                 code.push('_');
@@ -903,15 +903,15 @@ fn serverless_page_lines(
                 .join(" ");
             lines.push(text(spaced, Style::default().add_modifier(Modifier::BOLD)));
             lines.push(Line::from(""));
-            lines.push(text("Type the code · Esc to go back".into(), dim));
+            lines.push(text("Nhập mã · Esc để quay lại".into(), dim));
         }
         Step::Browser => {
-            lines.push(text("Continue with Google in your browser…".into(), accent));
-            lines.push(text("Esc to go back".into(), dim));
+            lines.push(text("Tiếp tục với Google trong trình duyệt…".into(), accent));
+            lines.push(text("Esc để quay lại".into(), dim));
         }
     }
     if view.busy {
-        lines.push(text("Working…".into(), dim));
+        lines.push(text("Đang xử lý…".into(), dim));
     }
     if let Some(error) = &view.error {
         lines.push(Line::from(""));
@@ -920,7 +920,7 @@ fn serverless_page_lines(
     if matches!(view.step, Step::Choose) {
         lines.push(Line::from(""));
         lines.push(text(
-            "Enter to choose · Esc to skip (not recommended)".into(),
+            "Enter để chọn · Esc để bỏ qua (không khuyến khích)".into(),
             dim,
         ));
     }

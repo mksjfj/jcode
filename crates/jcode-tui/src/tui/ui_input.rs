@@ -65,8 +65,8 @@ fn composer_mode(input: &str, is_remote_mode: bool) -> ComposerMode {
 
 fn shell_mode_hint(mode: ComposerMode) -> Option<&'static str> {
     match mode {
-        ComposerMode::ShellLocal => Some("  shell mode · Enter runs locally"),
-        ComposerMode::ShellRemote => Some("  shell mode · Enter runs on server"),
+        ComposerMode::ShellLocal => Some("  chế độ shell · Enter chạy cục bộ"),
+        ComposerMode::ShellRemote => Some("  chế độ shell · Enter chạy trên server"),
         _ => None,
     }
 }
@@ -103,20 +103,20 @@ pub(super) fn draw_prompt_history_search_overlay(
 
     let mut lines: Vec<Line<'static>> = Vec::new();
     lines.push(Line::from(vec![
-        Span::styled("(history search) ", dim),
+        Span::styled("(tìm lịch sử) ", dim),
         Span::styled(view.query.clone(), accent),
         Span::styled("█", accent),
         Span::styled(
-            "  ↑↓ select · ↵ insert · Esc cancel",
+            "  ↑↓ chọn · ↵ chèn · Esc hủy",
             Style::default().fg(dim_color()),
         ),
     ]));
 
     if view.matches.is_empty() {
         if view.query.trim().is_empty() {
-            lines.push(Line::from(Span::styled("  type to search history", dim)));
+            lines.push(Line::from(Span::styled("  gõ để tìm lịch sử", dim)));
         } else {
-            lines.push(Line::from(Span::styled("  no matches", dim)));
+            lines.push(Line::from(Span::styled("  không có kết quả", dim)));
         }
     } else {
         // Keep the selected row inside the visible window.
@@ -512,18 +512,18 @@ fn occasional_session_history_warning(
     };
 
     Some(format!(
-        "Session history: {tokens} tokens processed{compactions}; /clear starts fresh context"
+        "Lịch sử phiên: {tokens} token đã xử lý{compactions}; /clear bắt đầu ngữ cảnh mới"
     ))
 }
 
 fn connection_phase_label(phase: &ConnectionPhase) -> String {
     match phase {
-        ConnectionPhase::Authenticating => "refreshing auth".to_string(),
-        ConnectionPhase::Connecting => "connecting".to_string(),
-        ConnectionPhase::SendingRequest => "sending context".to_string(),
-        ConnectionPhase::WaitingForResponse => "waiting for response".to_string(),
-        ConnectionPhase::Streaming => "streaming".to_string(),
-        ConnectionPhase::Retrying { attempt, max } => format!("retrying {}/{}", attempt, max),
+        ConnectionPhase::Authenticating => "đang làm mới xác thực".to_string(),
+        ConnectionPhase::Connecting => "đang kết nối".to_string(),
+        ConnectionPhase::SendingRequest => "đang gửi ngữ cảnh".to_string(),
+        ConnectionPhase::WaitingForResponse => "đang chờ phản hồi".to_string(),
+        ConnectionPhase::Streaming => "đang stream".to_string(),
+        ConnectionPhase::Retrying { attempt, max } => format!("thử lại {}/{}", attempt, max),
     }
 }
 
@@ -531,7 +531,7 @@ fn display_connection_type(connection_type: &str) -> String {
     match connection_type.trim() {
         "https/sse" => "https".to_string(),
         "websocket/persistent-fresh" => "websocket".to_string(),
-        "websocket/persistent-reuse" => "existing websocket".to_string(),
+        "websocket/persistent-reuse" => "websocket hiện có".to_string(),
         other => other.to_string(),
     }
 }
@@ -694,7 +694,7 @@ pub(super) fn live_processing_status_line(
         "serverless_wait" => vec![
             Span::styled(spinner, Style::default().fg(ai_color())),
             Span::styled(
-                format!(" waiting for serverless reply… {elapsed}"),
+                format!(" đang chờ phản hồi serverless… {elapsed}"),
                 Style::default().fg(dim_color()),
             ),
         ],
@@ -702,7 +702,7 @@ pub(super) fn live_processing_status_line(
             let mut spans = vec![
                 Span::styled(spinner, Style::default().fg(ai_color())),
                 Span::styled(
-                    format!(" working… {elapsed}"),
+                    format!(" đang làm việc… {elapsed}"),
                     Style::default().fg(dim_color()),
                 ),
             ];
@@ -726,10 +726,10 @@ pub(super) fn live_processing_status_line(
                     .status_detail
                     .as_deref()
                     .and_then(crate::protocol::parse_turn_step_detail)
-                    .unwrap_or("response received, waiting for server");
+                    .unwrap_or("đã nhận phản hồi, chờ máy chủ");
                 format!("{}…", single_line(step))
             } else {
-                "streaming…".to_string()
+                "đang stream…".to_string()
             };
             let liveness =
                 streaming_liveness_label(elapsed.clone(), stale_secs, status.stream_message_ended);
@@ -743,9 +743,9 @@ pub(super) fn live_processing_status_line(
         "sending" | "thinking" | "connecting" => {
             let label = if status.phase == "connecting" {
                 match status.connection_phase.as_deref().unwrap_or("connecting") {
-                    "authenticating" => "refreshing auth",
-                    "sending_request" => "sending context",
-                    "waiting_for_response" => "waiting for response",
+                    "authenticating" => "đang làm mới xác thực",
+                    "sending_request" => "đang gửi ngữ cảnh",
+                    "waiting_for_response" => "đang chờ phản hồi",
                     phase => phase,
                 }
             } else {
@@ -765,16 +765,16 @@ pub(super) fn live_processing_status_line(
                 .as_deref()
                 .or(status.status_detail.as_deref())
                 .unwrap_or(match status.phase.as_str() {
-                    "completed" | "done" => "completed",
-                    "failed" | "crashed" => "failed",
-                    "stopped" => "stopped",
-                    "cancelled" => "cancelled",
-                    "waiting" => "waiting",
-                    "blocked" => "blocked",
-                    "waiting_network" => "network disconnected, waiting to retry",
-                    "ready" => "ready",
-                    "queued" => "queued",
-                    _ => "idle",
+                    "completed" | "done" => "hoàn tất",
+                    "failed" | "crashed" => "thất bại",
+                    "stopped" => "đã dừng",
+                    "cancelled" => "đã hủy",
+                    "waiting" => "đang chờ",
+                    "blocked" => "bị chặn",
+                    "waiting_network" => "mất mạng, đang chờ thử lại",
+                    "ready" => "sẵn sàng",
+                    "queued" => "trong hàng đợi",
+                    _ => "rảnh",
                 });
             let glyph = match status.phase.as_str() {
                 "completed" | "done" => "✓",

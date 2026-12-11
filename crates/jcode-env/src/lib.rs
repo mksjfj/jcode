@@ -12,6 +12,8 @@
 
 #![allow(clippy::disallowed_methods)]
 
+pub mod i18n;
+
 use std::collections::BTreeMap;
 use std::env::VarError;
 use std::ffi::{OsStr, OsString};
