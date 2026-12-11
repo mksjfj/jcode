@@ -1820,13 +1820,17 @@ impl OpenRouterProvider {
             return models;
         };
 
+        // Resolve the credential mode once: the free-tier check reads the
+        // saved env file, and running it per model would stat/chmod/parse that
+        // file 100+ times per picker rebuild.
+        let free_tier =
+            profile_id == "opencode" && jcode_base::provider_catalog::opencode_free_tier_active();
         models
             .into_iter()
             .filter(|model| {
                 jcode_base::provider_catalog::openai_compatible_profile_model_supports_chat(
                     profile_id, model,
-                ) && !(profile_id == "opencode"
-                    && jcode_base::provider_catalog::opencode_free_tier_active()
+                ) && !(free_tier
                     && !jcode_base::provider_catalog::opencode_model_is_free(model))
             })
             .collect()
